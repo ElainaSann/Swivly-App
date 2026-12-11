@@ -1,0 +1,17 @@
+{
+  "version": "1.0.1",
+  "min_base_version": "1.0",
+  "target_base_version": "1.0",
+  "package_type": "ui_config_patch",
+  "title": "Floating Toast Tanpa Border",
+  "changelog": [
+    "Menghapus border pada notifikasi toast melayang",
+    "Menggunakan bayangan lembut pada notifikasi toast",
+    "Menyesuaikan radius capsule notifikasi"
+  ],
+  "ui_patch": {
+    "toast_border_enabled": false,
+    "toast_shadow_elevation_dp": 16,
+    "toast_corner_radius_dp": 50
+  }
+}

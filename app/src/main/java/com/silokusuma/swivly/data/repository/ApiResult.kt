@@ -54,7 +54,13 @@ internal fun sanitizeUserErrorMessage(raw: String?): String {
     val msg = raw?.trim().orEmpty()
     if (msg.isBlank()) return "Terjadi kesalahan tidak terduga. Silakan coba lagi."
     val lower = msg.lowercase()
-    if (lower.contains("orcanity") || lower.contains("http://") || lower.contains("https://") || lower.contains("failed to connect to")) {
+    if (lower.contains("silocihuy") ||
+        lower.contains("orcanity") ||
+        lower.contains("http://") ||
+        lower.contains("https://") ||
+        lower.contains("failed to connect to") ||
+        lower.contains("unable to resolve host")
+    ) {
         return "Koneksi gagal. Periksa internet Anda dan coba lagi."
     }
     return msg

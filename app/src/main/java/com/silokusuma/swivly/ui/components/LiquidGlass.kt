@@ -116,9 +116,33 @@ object SwivlyToastManager {
     }
 }
 
+data class SwivlyUiPatchConfig(
+    val toastBorderEnabled: Boolean = false,
+    val toastShadowElevationDp: Int = 16,
+    val toastCornerRadiusDp: Int = 50
+)
+
+object SwivlyUiConfig {
+    private val _config = MutableStateFlow(SwivlyUiPatchConfig())
+    val config: StateFlow<SwivlyUiPatchConfig> = _config.asStateFlow()
+
+    fun apply(
+        toastBorderEnabled: Boolean = false,
+        toastShadowElevationDp: Int = 16,
+        toastCornerRadiusDp: Int = 50
+    ) {
+        _config.value = SwivlyUiPatchConfig(
+            toastBorderEnabled = toastBorderEnabled,
+            toastShadowElevationDp = toastShadowElevationDp.coerceIn(0, 32),
+            toastCornerRadiusDp = toastCornerRadiusDp.coerceIn(8, 50)
+        )
+    }
+}
+
 @Composable
 fun SwivlyToastHost(modifier: Modifier = Modifier) {
     val activeToast by SwivlyToastManager.currentToast.collectAsState()
+    val uiConfig by SwivlyUiConfig.config.collectAsState()
 
     LaunchedEffect(activeToast?.id) {
         val id = activeToast?.id ?: return@LaunchedEffect
@@ -147,10 +171,10 @@ fun SwivlyToastHost(modifier: Modifier = Modifier) {
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(50),
+                    shape = RoundedCornerShape(uiConfig.toastCornerRadiusDp),
                     color = SwivlyColors.Surface.copy(alpha = 0.96f),
-                    border = BorderStroke(1.dp, tint.copy(alpha = 0.35f)),
-                    shadowElevation = 12.dp,
+                    border = if (uiConfig.toastBorderEnabled) BorderStroke(1.dp, tint.copy(alpha = 0.35f)) else null,
+                    shadowElevation = uiConfig.toastShadowElevationDp.dp,
                     modifier = Modifier
                         .clickable { SwivlyToastManager.dismiss(toast.id) }
                         .testTag("swivly_toast_pill")

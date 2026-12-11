@@ -9,6 +9,7 @@ use Swivly\Controllers\GoalController;
 use Swivly\Controllers\GroupController;
 use Swivly\Controllers\JournalController;
 use Swivly\Controllers\NotificationController;
+use Swivly\Controllers\UpdateController;
 use Swivly\Controllers\UserController;
 use Swivly\Core\Response;
 use Swivly\Core\Router;
@@ -23,6 +24,12 @@ return static function (Router $router): void {
     $router->get('/v1/health', static function (): void {
         Response::success(['status' => 'ok', 'service' => 'SWIVLY API v1'], 'SWIVLY API aktif.');
     });
+
+    // Lightweight OTA UI/Config Package Updates
+    $router->get('/v1/update', [UpdateController::class, 'index']);
+    $router->get('/v1/update/', [UpdateController::class, 'index']);
+    $router->get('/v1/update/version.txt', [UpdateController::class, 'versionTxt']);
+    $router->get('/v1/update/packages/{file}', [UpdateController::class, 'packageFile']);
 
     // AUTH
     $router->post('/v1/auth/register', [AuthController::class, 'register'], $rateAuth);

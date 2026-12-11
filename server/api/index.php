@@ -29,6 +29,7 @@ require_once $baseDir . '/controllers/GroupController.php';
 require_once $baseDir . '/controllers/ChallengeController.php';
 require_once $baseDir . '/controllers/NotificationController.php';
 require_once $baseDir . '/controllers/FeedController.php';
+require_once $baseDir . '/controllers/UpdateController.php';
 
 use Swivly\Core\Database;
 use Swivly\Core\Response;

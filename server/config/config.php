@@ -5,14 +5,14 @@ declare(strict_types=1);
 return [
     'app_name' => 'SWIVLY API',
     'app_env' => getenv('SWIVLY_ENV') ?: 'production',
-    'base_url' => getenv('SWIVLY_BASE_URL') ?: 'https://api.orcanity.com',
+    'base_url' => getenv('SWIVLY_BASE_URL') ?: 'https://swivly.silocihuy.web.id',
     'api_prefix' => '/v1',
     'token_ttl_seconds' => 60 * 60 * 24 * 30, // 30 days
     'reset_token_ttl_seconds' => 60 * 30, // 30 minutes
     'cors' => [
         'allowed_origins' => [
-            'https://api.orcanity.com',
-            'https://orcanity.com',
+            'https://swivly.silocihuy.web.id',
+            'https://www.swivly.silocihuy.web.id',
         ],
         'allowed_methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
         'allowed_headers' => ['Content-Type', 'Authorization', 'X-Requested-With'],
@@ -34,9 +34,12 @@ return [
     'logs' => [
         'directory' => __DIR__ . '/../storage/logs',
     ],
+    'update' => [
+        'directory' => __DIR__ . '/../update',
+    ],
     'mail' => [
         'enabled' => (bool)(getenv('SWIVLY_MAIL_ENABLED') ?: false),
-        'from_email' => getenv('SWIVLY_MAIL_FROM') ?: 'no-reply@orcanity.com',
+        'from_email' => getenv('SWIVLY_MAIL_FROM') ?: 'no-reply@swivly.silocihuy.web.id',
         'from_name' => 'SWIVLY',
     ],
 ];

@@ -1,6 +1,7 @@
 package com.silokusuma.swivly.data.remote
 
 import okhttp3.MultipartBody
+import okhttp3.ResponseBody
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -11,6 +12,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.Url
 
 interface SwivlyApiService {
 
@@ -211,4 +213,14 @@ interface SwivlyApiService {
         @Query("category") category: String = "",
         @Query("type") type: String = "all"
     ): ApiResponse<ExploreResponseDto>
+
+    // LIGHTWEIGHT OTA UPDATE PACKAGES
+    @GET("update/")
+    suspend fun getUpdateManifestRaw(): ResponseBody
+
+    @GET("update/version.txt")
+    suspend fun getUpdateVersionText(): ResponseBody
+
+    @GET
+    suspend fun downloadUpdatePackageRaw(@Url packageUrl: String): ResponseBody
 }

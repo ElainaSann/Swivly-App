@@ -32,9 +32,11 @@ import com.silokusuma.swivly.data.remote.NetworkClient
 import com.silokusuma.swivly.data.repository.AuthRepository
 import com.silokusuma.swivly.data.repository.CommunityRepository
 import com.silokusuma.swivly.data.repository.LearningRepository
+import com.silokusuma.swivly.data.repository.UpdateRepository
 import com.silokusuma.swivly.ui.components.FloatingJellyNavBar
 import com.silokusuma.swivly.ui.components.SwivlyBottomTabs
 import com.silokusuma.swivly.ui.components.SwivlyToastHost
+import com.silokusuma.swivly.ui.components.SwivlyUpdateDialog
 import com.silokusuma.swivly.ui.navigation.SwivlyRoutes
 import com.silokusuma.swivly.ui.screens.auth.AuthScreen
 import com.silokusuma.swivly.ui.screens.auth.ForgotPasswordScreen
@@ -66,6 +68,8 @@ import com.silokusuma.swivly.ui.viewmodel.JournalViewModel
 import com.silokusuma.swivly.ui.viewmodel.NotificationViewModel
 import com.silokusuma.swivly.ui.viewmodel.ProfileViewModel
 import com.silokusuma.swivly.ui.viewmodel.SessionDestination
+import com.silokusuma.swivly.ui.viewmodel.UpdateUiState
+import com.silokusuma.swivly.ui.viewmodel.UpdateViewModel
 
 class SwivlyContainer(appContext: Context) {
     val sessionManager = SessionManager(appContext)
@@ -74,6 +78,7 @@ class SwivlyContainer(appContext: Context) {
     val authRepository = AuthRepository(apiService, sessionManager)
     val learningRepository = LearningRepository(apiService, appContext)
     val communityRepository = CommunityRepository(apiService, sessionManager)
+    val updateRepository = UpdateRepository(apiService, sessionManager)
 
     val viewModelFactory = object : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
@@ -97,6 +102,8 @@ class SwivlyContainer(appContext: Context) {
                     NotificationViewModel(communityRepository) as T
                 modelClass.isAssignableFrom(ProfileViewModel::class.java) ->
                     ProfileViewModel(authRepository, communityRepository, learningRepository, sessionManager) as T
+                modelClass.isAssignableFrom(UpdateViewModel::class.java) ->
+                    UpdateViewModel(updateRepository) as T
                 else -> throw IllegalArgumentException("Unknown ViewModel: ${modelClass.name}")
             }
         }
@@ -108,9 +115,15 @@ fun SwivlyApp() {
     val appContext = LocalContext.current.applicationContext
     val container = remember { SwivlyContainer(appContext) }
     val authViewModel: AuthViewModel = viewModel(factory = container.viewModelFactory)
+    val updateViewModel: UpdateViewModel = viewModel(factory = container.viewModelFactory)
 
     val sessionDest by authViewModel.sessionDestination.collectAsStateWithLifecycle()
     val authUiState by authViewModel.uiState.collectAsStateWithLifecycle()
+    val updateUiState by updateViewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        updateViewModel.checkForUpdate(userInitiated = false)
+    }
 
     LaunchedEffect(Unit) {
         container.authInterceptor.unauthorizedEvents.collect {
@@ -160,9 +173,19 @@ fun SwivlyApp() {
                 MainAuthenticatedShell(
                     container = container,
                     currentUserId = authUiState.currentUser?.id ?: 0L,
+                    updateUiState = updateUiState,
+                    onCheckUpdate = { updateViewModel.checkForUpdate(userInitiated = true) },
                     onLogout = { authViewModel.logout() }
                 )
             }
+        }
+
+        if (updateUiState.updateAvailable && !updateUiState.isDismissed) {
+            SwivlyUpdateDialog(
+                uiState = updateUiState,
+                onApplyUpdate = { updateViewModel.applyAvailableUpdate() },
+                onDismiss = { updateViewModel.dismissUpdateDialog() }
+            )
         }
 
         SwivlyToastHost(modifier = Modifier.align(Alignment.TopCenter))
@@ -173,6 +196,8 @@ fun SwivlyApp() {
 private fun MainAuthenticatedShell(
     container: SwivlyContainer,
     currentUserId: Long,
+    updateUiState: UpdateUiState,
+    onCheckUpdate: () -> Unit,
     onLogout: () -> Unit
 ) {
     val navController = rememberNavController()
@@ -569,9 +594,11 @@ private fun MainAuthenticatedShell(
                 val state by profileViewModel.settingsState.collectAsStateWithLifecycle()
                 SettingsScreen(
                     uiState = state,
+                    updateState = updateUiState,
                     onLoad = { profileViewModel.loadSettings() },
                     onToggleNotifications = { profileViewModel.setNotificationsEnabled(it) },
                     onTogglePrivacy = { profileViewModel.togglePrivacy(it) },
+                    onCheckUpdate = onCheckUpdate,
                     onLogout = onLogout,
                     onBack = { navController.popBackStack() }
                 )

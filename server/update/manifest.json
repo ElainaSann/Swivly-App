@@ -1,0 +1,17 @@
+{
+  "latest_version": "1.0.1",
+  "target_base_version": "1.0",
+  "min_base_version": "1.0",
+  "force_update": false,
+  "package_name": "patch-1.0.1.json",
+  "package_url": "https://swivly.silocihuy.web.id/api/v1/update/packages/patch-1.0.1.json",
+  "package_size_bytes": 470,
+  "released_at": "2026-12-11T00:00:00Z",
+  "title": "Pembaruan Ringan v1.0.1",
+  "release_notes": "Update tampilan notifikasi toast melayang tanpa border dengan bayangan lembut.",
+  "ui_patch": {
+    "toast_border_enabled": false,
+    "toast_shadow_elevation_dp": 16,
+    "toast_corner_radius_dp": 50
+  }
+}

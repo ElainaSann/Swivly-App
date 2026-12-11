@@ -11,11 +11,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,13 +38,16 @@ import com.silokusuma.swivly.ui.components.SwivlyToastManager
 import com.silokusuma.swivly.ui.components.SwivlyTopBar
 import com.silokusuma.swivly.ui.theme.SwivlyColors
 import com.silokusuma.swivly.ui.viewmodel.SettingsUiState
+import com.silokusuma.swivly.ui.viewmodel.UpdateUiState
 
 @Composable
 fun SettingsScreen(
     uiState: SettingsUiState,
+    updateState: UpdateUiState = UpdateUiState(),
     onLoad: () -> Unit,
     onToggleNotifications: (Boolean) -> Unit,
     onTogglePrivacy: (Boolean) -> Unit,
+    onCheckUpdate: () -> Unit = {},
     onLogout: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -97,10 +107,40 @@ fun SettingsScreen(
                 }
 
                 CleanSurfacePanel(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text("Tentang SWIVLY", style = MaterialTheme.typography.titleMedium)
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text("Versi 1.0 • Peer Learning Progress Network", style = MaterialTheme.typography.bodySmall, color = SwivlyColors.SecondaryText)
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Tentang SWIVLY & Pembaruan", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = "Versi ${updateState.currentVersion} (Base ${updateState.baseVersion}) • Peer Learning Progress Network",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = SwivlyColors.SecondaryText
+                        )
+                        OutlinedButton(
+                            onClick = onCheckUpdate,
+                            enabled = !updateState.isChecking && !updateState.isDownloading,
+                            shape = RoundedCornerShape(50),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("check_update_button")
+                        ) {
+                            if (updateState.isChecking) {
+                                CircularProgressIndicator(
+                                    color = SwivlyColors.PrimaryPurple,
+                                    strokeWidth = 2.dp,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Memeriksa Pembaruan...")
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Rounded.SystemUpdateAlt,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Cek Update Ringan")
+                            }
+                        }
                     }
                 }
 

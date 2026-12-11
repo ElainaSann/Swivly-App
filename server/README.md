@@ -15,16 +15,16 @@ Backend REST API berbasis JSON untuk aplikasi Android **SWIVLY** (*Peer Learning
   - `fileinfo` (untuk validasi MIME type upload)
   - `openssl`
 - **Web Server**: Apache dengan `mod_rewrite` aktif (atau Nginx dengan konfigurasi `try_files`)
-- **HTTPS**: Wajib SSL aktif pada domain `https://api.orcanity.com`
+- **HTTPS**: Wajib SSL aktif pada domain `https://swivly.silocihuy.web.id`
 
 ---
 
 ## 2. Cara Upload Folder `/server`
 
-1. Kompres seluruh isi folder `/server` atau unggah langsung melalui SFTP/cPanel File Manager ke root subdomain `api.orcanity.com` (misalnya `public_html/api/` atau folder document root `api.orcanity.com`).
+1. Kompres seluruh isi folder `/server` atau unggah langsung melalui SFTP/cPanel File Manager ke root domain `swivly.silocihuy.web.id` (misalnya `public_html/`).
 2. Pastikan struktur file yang diunggah di document root domain adalah:
    ```
-   api.orcanity.com/
+   swivly.silocihuy.web.id/
    ├── .htaccess
    ├── api/
    │   ├── .htaccess
@@ -35,6 +35,11 @@ Backend REST API berbasis JSON untuk aplikasi Android **SWIVLY** (*Peer Learning
    ├── models/
    ├── middleware/
    ├── routes/
+   ├── update/
+   │   ├── version.txt
+   │   ├── manifest.json
+   │   └── packages/
+   │       └── patch-1.0.1.json
    ├── database/
    │   ├── .htaccess
    │   ├── swivly.sqlite
@@ -68,15 +73,15 @@ Ada dua cara inisialisasi:
 
 ## 4. Konfigurasi Domain & URL Rewriting
 
-1. Arahkan subdomain `api.orcanity.com` ke folder root `/server`.
-2. Aktifkan SSL/TLS (Let's Encrypt / AutoSSL) agar seluruh endpoint dapat diakses melalui `https://api.orcanity.com/v1/`.
+1. Arahkan domain `swivly.silocihuy.web.id` ke folder root `/server`.
+2. Aktifkan SSL/TLS (Let's Encrypt / AutoSSL) agar seluruh endpoint dapat diakses melalui `https://swivly.silocihuy.web.id/api/v1/`.
 3. **Apache URL Rewriting**:
-   File `/server/.htaccess` sudah mengarahkan seluruh request `/v1/*` ke `/server/api/index.php` serta meneruskan header `Authorization` (`RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]`) yang sering terhapus di konfigurasi CGI/FastCGI.
+   File `/server/.htaccess` sudah mengarahkan seluruh request `/api/v1/*` (dan `/v1/*`) ke `/server/api/index.php` serta meneruskan header `Authorization` (`RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]`) yang sering terhapus di konfigurasi CGI/FastCGI.
    Pastikan `AllowOverride All` aktif pada VirtualHost Apache.
 4. **Nginx (jika tidak memakai Apache)**:
    ```nginx
-   location /v1/ {
-       try_files $uri $uri/ /api/index.php?route=$uri&$args;
+   location /api/v1/ {
+       rewrite ^/api(/v1/.*)$ /api/index.php?route=$1 last;
    }
    location ~ ^/(config|core|controllers|models|middleware|routes|database|tests)/ {
        deny all;
@@ -101,12 +106,18 @@ Jangan memberi permission `777`. File `database/.htaccess` dan `storage/.htacces
 
 ### Health Check
 ```bash
-curl -s https://api.orcanity.com/v1/health
+curl -s https://swivly.silocihuy.web.id/api/v1/health
+```
+
+### Cek Lightweight Update Package
+```bash
+curl -s https://swivly.silocihuy.web.id/api/v1/update/version.txt
+curl -s https://swivly.silocihuy.web.id/api/v1/update/
 ```
 
 ### Register User
 ```bash
-curl -s -X POST https://api.orcanity.com/v1/auth/register \
+curl -s -X POST https://swivly.silocihuy.web.id/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Rina Putri",
@@ -118,7 +129,7 @@ curl -s -X POST https://api.orcanity.com/v1/auth/register \
 
 ### Login
 ```bash
-curl -s -X POST https://api.orcanity.com/v1/auth/login \
+curl -s -X POST https://swivly.silocihuy.web.id/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "identifier": "rina@example.com",
@@ -128,7 +139,7 @@ curl -s -X POST https://api.orcanity.com/v1/auth/login \
 
 ### Buat Goal (dengan Bearer Token)
 ```bash
-curl -s -X POST https://api.orcanity.com/v1/goals \
+curl -s -X POST https://swivly.silocihuy.web.id/api/v1/goals \
   -H "Authorization: Bearer <TOKEN_ANDA>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -244,6 +255,13 @@ Error:
 | PATCH | `/v1/notifications/read-all` | Bearer | Tandai semua notifikasi dibaca |
 | GET | `/v1/feed` | Bearer | Dashboard summary + feed aktivitas belajar |
 | GET | `/v1/explore` | Bearer | Pencarian & filter `users`, `groups`, `challenges`, `goals`, `journals` |
+
+### Lightweight OTA Update Package (`/v1/update/`)
+| Method | Endpoint | Auth | Keterangan |
+|---|---|---|---|
+| GET | `/v1/update/` | Publik | Manifest update package kecil (`latest_version`, `package_url`, `ui_patch`) |
+| GET | `/v1/update/version.txt` | Publik | Versi patch terbaru dalam plain text (contoh: `1.0.1`) |
+| GET | `/v1/update/packages/{file}` | Publik | Unduh file konfigurasi/UI patch JSON berukuran kecil |
 
 ---
 

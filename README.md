@@ -26,7 +26,7 @@
 - **Minimum SDK**: Android 8.0 (API 26)
 - **Target SDK**: 36
 - **Arsitektur**: MVVM + Repository Pattern + Kotlin Coroutines & Flow
-- **Networking**: Retrofit + OkHttp + Moshi (`https://api.orcanity.com/v1/`)
+- **Networking**: Retrofit + OkHttp + Moshi (`https://swivly.silocihuy.web.id/api/v1/`)
 - **Session & Preferensi**: Jetpack DataStore Preferences
 - **Image Loading**: Coil Compose + Android Photo Picker (tanpa izin penyimpanan luas)
 - **Desain**: Tema White & Purple (`#7653E8`), Liquid Glass panels, dan **Floating Jelly Bottom Navigation** berbasis animasi spring kontinu
@@ -36,7 +36,7 @@
 1. Buka folder root proyek ini di **Android Studio** (Ladybug atau lebih baru).
 2. Pastikan JDK 17/21 terkonfigurasi untuk Gradle.
 3. Tunggu proses Gradle Sync selesai.
-4. Pastikan backend `/server` sudah terpasang di `https://api.orcanity.com/v1/` (lihat `/server/README.md`).
+4. Pastikan backend `/server` sudah terpasang di `https://swivly.silocihuy.web.id/api/v1/` (lihat `/server/README.md`).
 5. Jalankan aplikasi pada perangkat fisik atau emulator Android 8.0+.
 
 ### Menjalankan Unit Test Android

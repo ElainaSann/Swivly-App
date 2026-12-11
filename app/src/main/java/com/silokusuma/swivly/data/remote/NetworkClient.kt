@@ -9,7 +9,7 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.concurrent.TimeUnit
 
 object NetworkClient {
-    const val BASE_URL = "https://api.orcanity.com/v1/"
+    const val BASE_URL = "https://swivly.silocihuy.web.id/api/v1/"
 
     val moshi: Moshi = Moshi.Builder()
         .addLast(KotlinJsonAdapterFactory())

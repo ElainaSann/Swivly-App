@@ -11,7 +11,11 @@ Options -Indexes
     # Block direct access to internal folders
     RewriteRule ^(config|core|controllers|models|middleware|routes|database|tests)/ - [F,L]
 
-    # Route /v1/... requests to api/index.php
+    # Route /api/v1/... and /v1/... requests to api/index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^api/v1/(.*)$ api/index.php?route=/v1/$1 [QSA,L]
+
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^v1/(.*)$ api/index.php?route=/v1/$1 [QSA,L]

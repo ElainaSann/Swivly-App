@@ -428,3 +428,37 @@ data class PagedItemsDto<T>(
     val page: Int = 1,
     val limit: Int = 20
 )
+
+@JsonClass(generateAdapter = true)
+data class ToastUiPatchDto(
+    @Json(name = "toast_border_enabled") val toastBorderEnabled: Boolean = false,
+    @Json(name = "toast_shadow_elevation_dp") val toastShadowElevationDp: Int = 16,
+    @Json(name = "toast_corner_radius_dp") val toastCornerRadiusDp: Int = 50
+)
+
+@JsonClass(generateAdapter = true)
+data class UpdateManifestDto(
+    @Json(name = "latest_version") val latestVersion: String = "1.0",
+    @Json(name = "target_base_version") val targetBaseVersion: String = "1.0",
+    @Json(name = "min_base_version") val minBaseVersion: String = "1.0",
+    @Json(name = "force_update") val forceUpdate: Boolean = false,
+    @Json(name = "package_name") val packageName: String = "",
+    @Json(name = "package_url") val packageUrl: String = "",
+    @Json(name = "package_size_bytes") val packageSizeBytes: Long = 0L,
+    @Json(name = "released_at") val releasedAt: String = "",
+    val title: String = "",
+    @Json(name = "release_notes") val releaseNotes: String = "",
+    @Json(name = "ui_patch") val uiPatch: ToastUiPatchDto? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class UpdatePackageDto(
+    val version: String = "1.0",
+    @Json(name = "min_base_version") val minBaseVersion: String = "1.0",
+    @Json(name = "target_base_version") val targetBaseVersion: String = "1.0",
+    @Json(name = "package_type") val packageType: String = "ui_config_patch",
+    val title: String = "",
+    val changelog: List<String> = emptyList(),
+    @Json(name = "ui_patch") val uiPatch: ToastUiPatchDto = ToastUiPatchDto()
+)
+
