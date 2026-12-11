@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">SWIVLY</string>
+    <string name="tagline">Learn together. Grow consistently. Progress is worth sharing.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_groups">Groups</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_share">Bagikan</string>
+    <string name="cd_swivly_logo">Logo SWIVLY</string>
+    <string name="cd_notifications">Notifikasi</string>
+    <string name="cd_settings">Pengaturan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_avatar">Foto profil pengguna</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_purple">#FF7653E8</color>
+    <color name="deep_purple">#FF5A3BC4</color>
+    <color name="soft_purple">#FFF0EBFF</color>
+    <color name="background_light">#FFF8F7FC</color>
+    <color name="surface_white">#FFFFFFFF</color>
+    <color name="primary_text">#FF201D2B</color>
+    <color name="secondary_text">#FF858093</color>
+    <color name="icon_bg_purple">#FF703BEB</color>
+</resources>

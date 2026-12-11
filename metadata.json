@@ -1,0 +1,6 @@
+{
+  "name": "SWIVLY",
+  "description": "Peer Learning Progress Network to learn together, track learning goals, document progress journals, and collaborate in study groups and challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
