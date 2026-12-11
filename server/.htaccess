@@ -9,7 +9,7 @@ Options -Indexes
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
     # Block direct access to internal folders
-    RewriteRule ^(config|core|controllers|models|middleware|routes|database|tests)/ - [F,L]
+    RewriteRule ^(config|core|controllers|models|middleware|routes|database|tests|update)/ - [F,L]
 
     # Route /api/v1/... and /v1/... requests to api/index.php
     RewriteCond %{REQUEST_FILENAME} !-f

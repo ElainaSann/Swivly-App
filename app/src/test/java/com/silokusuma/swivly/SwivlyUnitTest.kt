@@ -65,6 +65,8 @@ class SwivlyUnitTest {
     @Test
     fun `network error messages never expose API URL`() = runTest {
         assertEquals("https://swivly.silocihuy.web.id/api/v1/", NetworkClient.BASE_URL)
+        assertEquals("X-Swivly-Serial", NetworkClient.HEADER_APP_SERIAL)
+        assertEquals("SWVY-04", NetworkClient.APP_SERIAL)
 
         val ioResult = safeApiCall<Unit> {
             throw IOException("Failed to connect to swivly.silocihuy.web.id/1.2.3.4:443")

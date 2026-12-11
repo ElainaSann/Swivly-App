@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'app_name' => 'SWIVLY API',
     'app_env' => getenv('SWIVLY_ENV') ?: 'production',
+    'app_serial' => getenv('SWIVLY_APP_SERIAL') ?: 'SWVY-04',
     'base_url' => getenv('SWIVLY_BASE_URL') ?: 'https://swivly.silocihuy.web.id',
     'api_prefix' => '/v1',
     'token_ttl_seconds' => 60 * 60 * 24 * 30, // 30 days
@@ -15,7 +16,7 @@ return [
             'https://www.swivly.silocihuy.web.id',
         ],
         'allowed_methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-        'allowed_headers' => ['Content-Type', 'Authorization', 'X-Requested-With'],
+        'allowed_headers' => ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Swivly-Serial'],
     ],
     'rate_limit' => [
         'auth_max_attempts' => 15,

@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -67,6 +68,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -543,6 +545,7 @@ fun SwivlyEmptyState(
     title: String,
     subtitle: String,
     icon: ImageVector = Icons.Rounded.Inbox,
+    illustrationResId: Int? = R.drawable.ill_swivly_empty_state,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
     modifier: Modifier = Modifier
@@ -553,19 +556,30 @@ fun SwivlyEmptyState(
             .padding(28.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            modifier = Modifier
-                .size(64.dp)
-                .clip(CircleShape)
-                .background(SwivlyColors.SoftPurple),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = SwivlyColors.PrimaryPurple,
-                modifier = Modifier.size(30.dp)
+        if (illustrationResId != null) {
+            Image(
+                painter = painterResource(id = illustrationResId),
+                contentDescription = title,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(164.dp)
+                    .testTag("empty_state_illustration")
             )
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(CircleShape)
+                    .background(SwivlyColors.SoftPurple),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = SwivlyColors.PrimaryPurple,
+                    modifier = Modifier.size(30.dp)
+                )
+            }
         }
         Spacer(modifier = Modifier.height(14.dp))
         Text(
@@ -598,7 +612,8 @@ fun SwivlyEmptyState(
 fun SwivlyErrorState(
     message: String,
     onRetry: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    illustrationResId: Int? = R.drawable.ill_swivly_error_state
 ) {
     Column(
         modifier = modifier
@@ -606,19 +621,30 @@ fun SwivlyErrorState(
             .padding(28.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            modifier = Modifier
-                .size(56.dp)
-                .clip(CircleShape)
-                .background(SwivlyColors.ErrorSoft),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.ErrorOutline,
-                contentDescription = null,
-                tint = SwivlyColors.ErrorRose,
-                modifier = Modifier.size(28.dp)
+        if (illustrationResId != null) {
+            Image(
+                painter = painterResource(id = illustrationResId),
+                contentDescription = message,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(164.dp)
+                    .testTag("error_state_illustration")
             )
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(CircleShape)
+                    .background(SwivlyColors.ErrorSoft),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ErrorOutline,
+                    contentDescription = null,
+                    tint = SwivlyColors.ErrorRose,
+                    modifier = Modifier.size(28.dp)
+                )
+            }
         }
         Spacer(modifier = Modifier.height(12.dp))
         Text(

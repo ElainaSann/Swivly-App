@@ -11,6 +11,7 @@ require_once $baseDir . '/core/Auth.php';
 require_once $baseDir . '/core/Router.php';
 
 require_once $baseDir . '/middleware/CorsMiddleware.php';
+require_once $baseDir . '/middleware/AppSerialMiddleware.php';
 require_once $baseDir . '/middleware/AuthMiddleware.php';
 require_once $baseDir . '/middleware/RateLimitMiddleware.php';
 
@@ -34,12 +35,14 @@ require_once $baseDir . '/controllers/UpdateController.php';
 use Swivly\Core\Database;
 use Swivly\Core\Response;
 use Swivly\Core\Router;
+use Swivly\Middleware\AppSerialMiddleware;
 use Swivly\Middleware\CorsMiddleware;
 
 $config = require $baseDir . '/config/config.php';
 $dbConfig = require $baseDir . '/config/database.php';
 
 CorsMiddleware::handle($config);
+AppSerialMiddleware::enforce($config);
 
 set_exception_handler(static function (\Throwable $e) use ($config): void {
     Response::logError($config['logs']['directory'], 'uncaught', $e);

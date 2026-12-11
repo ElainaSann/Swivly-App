@@ -10,6 +10,8 @@ import java.util.concurrent.TimeUnit
 
 object NetworkClient {
     const val BASE_URL = "https://swivly.silocihuy.web.id/api/v1/"
+    const val HEADER_APP_SERIAL = "X-Swivly-Serial"
+    const val APP_SERIAL = "SWVY-04"
 
     val moshi: Moshi = Moshi.Builder()
         .addLast(KotlinJsonAdapterFactory())
@@ -19,6 +21,7 @@ object NetworkClient {
         val logger = HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BASIC
             redactHeader("Authorization")
+            redactHeader(HEADER_APP_SERIAL)
         }
 
         val client = OkHttpClient.Builder()

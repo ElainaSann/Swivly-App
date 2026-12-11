@@ -31,6 +31,7 @@ class AuthInterceptor(
 
         val reqBuilder = original.newBuilder()
             .header("Accept", "application/json")
+            .header(NetworkClient.HEADER_APP_SERIAL, NetworkClient.APP_SERIAL)
 
         if (!token.isNullOrBlank()) {
             reqBuilder.header("Authorization", "Bearer $token")

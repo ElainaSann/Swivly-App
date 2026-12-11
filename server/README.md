@@ -104,20 +104,24 @@ Jangan memberi permission `777`. File `database/.htaccess` dan `storage/.htacces
 
 ## 6. Cara Menguji API
 
+Seluruh endpoint di bawah `/api/v1/` (dan `/v1/`) mewajibkan header serial aplikasi:
+`-H "X-Swivly-Serial: SWVY-04"`. Permintaan tanpa header serial yang cocok akan ditolak dengan HTTP `403`.
+
 ### Health Check
 ```bash
-curl -s https://swivly.silocihuy.web.id/api/v1/health
+curl -s -H "X-Swivly-Serial: SWVY-04" https://swivly.silocihuy.web.id/api/v1/health
 ```
 
 ### Cek Lightweight Update Package
 ```bash
-curl -s https://swivly.silocihuy.web.id/api/v1/update/version.txt
-curl -s https://swivly.silocihuy.web.id/api/v1/update/
+curl -s -H "X-Swivly-Serial: SWVY-04" https://swivly.silocihuy.web.id/api/v1/update/version.txt
+curl -s -H "X-Swivly-Serial: SWVY-04" https://swivly.silocihuy.web.id/api/v1/update/
 ```
 
 ### Register User
 ```bash
 curl -s -X POST https://swivly.silocihuy.web.id/api/v1/auth/register \
+  -H "X-Swivly-Serial: SWVY-04" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Rina Putri",
@@ -130,6 +134,7 @@ curl -s -X POST https://swivly.silocihuy.web.id/api/v1/auth/register \
 ### Login
 ```bash
 curl -s -X POST https://swivly.silocihuy.web.id/api/v1/auth/login \
+  -H "X-Swivly-Serial: SWVY-04" \
   -H "Content-Type: application/json" \
   -d '{
     "identifier": "rina@example.com",
@@ -140,6 +145,7 @@ curl -s -X POST https://swivly.silocihuy.web.id/api/v1/auth/login \
 ### Buat Goal (dengan Bearer Token)
 ```bash
 curl -s -X POST https://swivly.silocihuy.web.id/api/v1/goals \
+  -H "X-Swivly-Serial: SWVY-04" \
   -H "Authorization: Bearer <TOKEN_ANDA>" \
   -H "Content-Type: application/json" \
   -d '{
